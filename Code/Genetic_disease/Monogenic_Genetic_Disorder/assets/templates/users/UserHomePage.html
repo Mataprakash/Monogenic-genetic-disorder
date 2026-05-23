@@ -1,0 +1,319 @@
+{% extends 'users/userbase.html'%}
+{%block contents%}
+
+<style>
+    .dashboard-container {
+        padding: 2rem 0;
+    }
+
+    .welcome-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        padding: 3rem;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .welcome-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .welcome-card h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .welcome-card p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(99, 102, 241, 0.1);
+        height: 100%;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.2);
+    }
+
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .feature-card h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #1e293b;
+    }
+
+    .feature-card p {
+        color: #64748b;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .feature-btn:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .stats-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        border-left: 4px solid #667eea;
+    }
+
+    .stats-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 0.5rem;
+    }
+
+    .stats-label {
+        color: #64748b;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .quick-actions {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .quick-actions h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: #1e293b;
+    }
+
+    .action-btn {
+        display: block;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        text-decoration: none;
+        color: #1e293b;
+        transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+    }
+
+    .action-btn:hover {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        transform: translateX(10px);
+        text-decoration: none;
+    }
+
+    .action-btn i {
+        margin-right: 1rem;
+        width: 20px;
+    }
+</style>
+
+<div class="dashboard-container">
+    <div class="container">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <h1><i class="fas fa-dna"></i> Welcome to GenePredict AI</h1>
+            <p>Advanced Machine Learning System for Genetic Disorder Prediction</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="stats-card">
+                    <div class="stats-number">5</div>
+                    <div class="stats-label">Disease Types</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" style="border-left-color: #10b981;">
+                    <div class="stats-number" style="color: #10b981;">3</div>
+                    <div class="stats-label">ML Models</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" style="border-left-color: #f59e0b;">
+                    <div class="stats-number" style="color: #f59e0b;">12</div>
+                    <div class="stats-label">Features</div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stats-card" style="border-left-color: #ef4444;">
+                    <div class="stats-number" style="color: #ef4444;">980</div>
+                    <div class="stats-label">Dataset Records</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Explore Dataset</h3>
+                    <p>View and analyze the comprehensive genetic disease dataset with 12 clinical features and 980 patient records.</p>
+                    <a href="{% url 'DatasetView' %}" class="feature-btn">
+                        View Dataset <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Train ML Models</h3>
+                    <p>Train and compare Decision Tree, Naive Bayes, and Random Forest models with detailed performance metrics.</p>
+                    <a href="{% url 'training' %}" class="feature-btn">
+                        Start Training <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Predict Disease</h3>
+                    <p>Enter clinical parameters to predict genetic disorders with confidence scores and probability distribution.</p>
+                    <a href="{% url 'prediction' %}" class="feature-btn">
+                        Make Prediction <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="quick-actions">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <a href="{% url 'prediction_history' %}" class="action-btn">
+                                <i class="fas fa-history"></i> View Prediction History
+                            </a>
+                            <a href="{% url 'training' %}" class="action-btn">
+                                <i class="fas fa-chart-line"></i> View Model Performance
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="{% url 'DatasetView' %}" class="action-btn">
+                                <i class="fas fa-table"></i> Browse Dataset
+                            </a>
+                            <a href="{% url 'prediction' %}" class="action-btn">
+                                <i class="fas fa-flask"></i> New Prediction
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disease Info -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="quick-actions">
+                    <h3><i class="fas fa-info-circle"></i> Supported Genetic Disorders</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0;">
+                                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 0.5rem;"></i>
+                                    <strong>Thalassemia</strong> - Blood disorder affecting hemoglobin
+                                </li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0;">
+                                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 0.5rem;"></i>
+                                    <strong>Breast Cancer</strong> - BRCA gene mutation related
+                                </li>
+                                <li style="padding: 0.5rem 0;">
+                                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 0.5rem;"></i>
+                                    <strong>Cystic Fibrosis</strong> - Affects lungs and digestive system
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0;">
+                                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 0.5rem;"></i>
+                                    <strong>Sickle Cell Anemia</strong> - Red blood cell disorder
+                                </li>
+                                <li style="padding: 0.5rem 0;">
+                                    <i class="fas fa-check-circle" style="color: #10b981; margin-right: 0.5rem;"></i>
+                                    <strong>Li-Fraumeni Syndrome</strong> - p53 mutation related cancer
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%endblock%}

@@ -1,0 +1,235 @@
+{%extends 'users/userbase.html'%}
+{%load static%}
+{%load custom_filters%}
+{%block contents%}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Model Training Results</title>
+
+<style>
+
+/* Page Background */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+    margin: 0;
+    padding: 0;
+}
+
+/* Main Container */
+
+.container {
+    width: 85%;
+    margin: 60px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Title */
+
+.title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 25px;
+}
+
+/* Success Box */
+
+.success-box {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Section Title */
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+/* Table */
+
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+/* Table Header */
+
+th {
+    background: #1e3a8a;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+}
+
+/* Table Cells */
+
+td {
+    padding: 14px;
+    font-size: 17px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Alternate Rows */
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Hover Effect */
+
+tr:hover {
+    background: #e0f2fe;
+}
+
+/* Metric Name */
+
+.metric-name {
+    font-weight: bold;
+    color: #374151;
+}
+
+/* Value Styling */
+
+.metric-value {
+    font-weight: bold;
+    color: #0f172a;
+}
+
+/* Chart Container */
+.chart-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.chart-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Button */
+
+.btn {
+    display: block;
+    margin: 35px auto 0;
+    padding: 14px 30px;
+    background: #1e3a8a;
+    color: white;
+    font-size: 17px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #2563eb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        Genetic Disease Model Training Results
+    </div>
+
+    <div class="success-box">
+        ✅ Training Completed Successfully - Best Model Saved
+    </div>
+
+    <div class="section-title">Model Comparison</div>
+
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>Accuracy (%)</th>
+            <th>Precision (%)</th>
+            <th>Recall (%)</th>
+            <th>F1 Score (%)</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td class="metric-name">{{ result.model_name }}</td>
+            <td class="metric-value">{{ result.accuracy }}</td>
+            <td class="metric-value">{{ result.precision }}</td>
+            <td class="metric-value">{{ result.recall }}</td>
+            <td class="metric-value">{{ result.f1_score }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <div class="section-title">Accuracy Comparison Chart</div>
+    <div class="chart-container">
+        <img src="/media/{{ accuracy_chart }}" alt="Accuracy Comparison">
+    </div>
+
+    <div class="section-title">Confusion Matrix</div>
+    <div class="chart-container">
+        <img src="/media/{{ cm_heatmap }}" alt="Confusion Matrix">
+    </div>
+
+    <div class="section-title">Classification Report</div>
+    <table>
+        <tr>
+            <th>Disease</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>Support</th>
+        </tr>
+
+        {% for disease in disease_names %}
+        <tr>
+            <td class="metric-name">{{ disease }}</td>
+            <td class="metric-value">{{ classification_report|lookup:disease|lookup:'precision'|floatformat:2 }}</td>
+            <td class="metric-value">{{ classification_report|lookup:disease|lookup:'recall'|floatformat:2 }}</td>
+            <td class="metric-value">{{ classification_report|lookup:disease|lookup:'f1-score'|floatformat:2 }}</td>
+            <td class="metric-value">{{ classification_report|lookup:disease|lookup:'support'|floatformat:0 }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn">
+            🔄 Train Again
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>
+{%endblock%}

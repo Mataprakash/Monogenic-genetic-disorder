@@ -1,0 +1,382 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Genetic Disease Prediction</title>
+
+<style>
+
+/* Background */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#e3f2fd,#ffffff);
+    margin: 0;
+    padding: 0;
+}
+
+/* Container */
+
+.container {
+    width: 80%;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Title */
+
+.title {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 25px;
+}
+
+/* Table */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+    padding: 14px;
+    font-size: 18px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Input Fields */
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #1e3a8a;
+}
+
+/* Button */
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #1e3a8a;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+/* Result Box */
+
+.result-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+.result-title {
+    font-size: 18px;
+    color: #065f46;
+    margin-bottom: 10px;
+}
+
+.result-disease {
+    font-size: 28px;
+    font-weight: bold;
+    color: #047857;
+    margin: 10px 0;
+}
+
+.result-confidence {
+    font-size: 20px;
+    color: #065f46;
+    margin-top: 10px;
+}
+
+.probabilities-table {
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.probabilities-table table {
+    margin-top: 10px;
+}
+
+.prob-header {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: help;
+    color: #1e3a8a;
+    margin-left: 5px;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+Genetic Disease Prediction System
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<table>
+
+<tr>
+<th>Feature</th>
+<th>Enter Value</th>
+</tr>
+
+<tr>
+<td>Age <span class="tooltip">ℹ️<span class="tooltiptext">Patient age in years (20-70)</span></span></td>
+<td><input type="number" step="any" name="Age" min="0" max="120" required></td>
+</tr>
+
+<tr>
+<td>Gender</td>
+<td>
+<select name="Gender">
+<option value="1">Male</option>
+<option value="0">Female</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Family History <span class="tooltip">ℹ️<span class="tooltiptext">Genetic disease in family</span></span></td>
+<td>
+<select name="Family_History">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Hemoglobin <span class="tooltip">ℹ️<span class="tooltiptext">Hemoglobin level (g/dL)</span></span></td>
+<td><input type="number" step="any" name="Hemoglobin" required></td>
+</tr>
+
+<tr>
+<td>Fetal Hemoglobin <span class="tooltip">ℹ️<span class="tooltiptext">Fetal hemoglobin percentage</span></span></td>
+<td><input type="number" step="any" name="Fetal_Hemoglobin" required></td>
+</tr>
+
+<tr>
+<td>RDW CV <span class="tooltip">ℹ️<span class="tooltiptext">Red cell distribution width</span></span></td>
+<td><input type="number" step="any" name="RDW_CV" required></td>
+</tr>
+
+<tr>
+<td>Serum Ferritin <span class="tooltip">ℹ️<span class="tooltiptext">Iron storage protein level</span></span></td>
+<td><input type="number" step="any" name="Serum_Ferritin" required></td>
+</tr>
+
+<tr>
+<td>BRCA1 Expression <span class="tooltip">ℹ️<span class="tooltiptext">Breast cancer gene expression</span></span></td>
+<td><input type="number" step="any" name="BRCA1_Expression" required></td>
+</tr>
+
+<tr>
+<td>p53 Mutation <span class="tooltip">ℹ️<span class="tooltiptext">Tumor suppressor gene mutation</span></span></td>
+<td>
+<select name="p53_Mutation">
+<option value="1">Yes</option>
+<option value="0">No</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Sweat Chloride <span class="tooltip">ℹ️<span class="tooltiptext">Chloride level in sweat</span></span></td>
+<td><input type="number" step="any" name="Sweat_Chloride" required></td>
+</tr>
+
+<tr>
+<td>Sickled RBC Percent <span class="tooltip">ℹ️<span class="tooltiptext">Percentage of sickled red blood cells</span></span></td>
+<td><input type="number" step="any" name="Sickled_RBC_Percent" required></td>
+</tr>
+
+<tr>
+<td>IL6 Level <span class="tooltip">ℹ️<span class="tooltiptext">Interleukin-6 inflammation marker</span></span></td>
+<td><input type="number" step="any" name="IL6_Level" required></td>
+</tr>
+
+</table>
+
+<button type="submit">
+🔬 Predict Disease
+</button>
+
+</form>
+
+{% if result_name %}
+
+<div class="result-box">
+
+<div class="result-title">Prediction Result</div>
+
+<div class="result-disease">
+{{ result_name }}
+</div>
+
+<div class="result-confidence">
+Confidence: {{ confidence }}%
+</div>
+
+<div class="probabilities-table">
+<div class="prob-header">Probability Distribution</div>
+<table>
+<tr>
+<th>Disease</th>
+<th>Probability (%)</th>
+</tr>
+{% for disease, prob in all_probabilities.items %}
+<tr>
+<td>{{ disease }}</td>
+<td>{{ prob }}%</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<!-- Classification Summary Section -->
+<div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%); border-radius: 15px; border-left: 4px solid #667eea;">
+<h3 style="font-size: 1.3rem; font-weight: 600; color: #1e293b; margin-bottom: 1rem;">
+<i class="fas fa-clipboard-list"></i> Classification Summary
+</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+<div style="background: white; padding: 1rem; border-radius: 10px; text-align: center;">
+<div style="font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">Predicted Disease</div>
+<div style="font-size: 1.2rem; font-weight: 700; color: #667eea;">{{ result_name }}</div>
+</div>
+<div style="background: white; padding: 1rem; border-radius: 10px; text-align: center;">
+<div style="font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">Confidence Level</div>
+<div style="font-size: 1.2rem; font-weight: 700; color: #10b981;">{{ confidence }}%</div>
+</div>
+<div style="background: white; padding: 1rem; border-radius: 10px; text-align: center;">
+<div style="font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">Patient Age</div>
+<div style="font-size: 1.2rem; font-weight: 700; color: #f59e0b;">{{ input_data.Age }} years</div>
+</div>
+<div style="background: white; padding: 1rem; border-radius: 10px; text-align: center;">
+<div style="font-size: 0.9rem; color: #64748b; margin-bottom: 0.5rem;">Gender</div>
+<div style="font-size: 1.2rem; font-weight: 700; color: #ef4444;">{{ input_data.Gender }}</div>
+</div>
+</div>
+</div>
+
+<!-- Prediction Visualizations -->
+<div style="margin-top: 2rem;">
+<h3 style="font-size: 1.3rem; font-weight: 600; color: #1e293b; margin-bottom: 1rem;">
+<i class="fas fa-chart-bar"></i> Prediction Visualizations
+</h3>
+
+<!-- Probability Bar Chart -->
+<div style="background: white; padding: 1.5rem; border-radius: 15px; margin-bottom: 1.5rem; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+<h4 style="font-size: 1.1rem; font-weight: 600; color: #1e293b; margin-bottom: 1rem;">Probability Distribution Chart</h4>
+<img src="{{ prob_chart }}" alt="Probability Chart" style="width: 100%; border-radius: 10px;">
+</div>
+
+<!-- Input Features Radar Chart -->
+<div style="background: white; padding: 1.5rem; border-radius: 15px; margin-bottom: 1.5rem; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+<h4 style="font-size: 1.1rem; font-weight: 600; color: #1e293b; margin-bottom: 1rem;">Input Features Profile</h4>
+<img src="{{ radar_chart }}" alt="Radar Chart" style="width: 100%; border-radius: 10px;">
+</div>
+
+<!-- Risk Level Chart -->
+<div style="background: white; padding: 1.5rem; border-radius: 15px; margin-bottom: 1.5rem; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+<h4 style="font-size: 1.1rem; font-weight: 600; color: #1e293b; margin-bottom: 1rem;">Confidence Level</h4>
+<img src="{{ risk_chart }}" alt="Risk Chart" style="width: 100%; border-radius: 10px;">
+</div>
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+<a href="{% url 'prediction_history' %}" style="display: inline-block; padding: 1rem 2rem; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; text-decoration: none; border-radius: 10px; font-weight: 600; margin-left: 1rem; transition: all 0.3s ease;">
+📋 View History
+</a>
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
+{% endblock %}

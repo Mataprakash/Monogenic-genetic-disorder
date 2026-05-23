@@ -1,0 +1,386 @@
+{%extends 'base.html'%}
+{%load static%}
+{%block contents%}
+
+<style>
+    .register-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 3rem 0;
+    }
+
+    .register-container {
+        max-width: 600px;
+        width: 100%;
+        padding: 0 1rem;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideUp 0.5s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .register-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .register-icon i {
+        font-size: 2.5rem;
+        color: white;
+    }
+
+    .register-header h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+    }
+
+    .register-header p {
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+        display: block;
+        font-size: 0.9rem;
+    }
+
+    .form-control, .form-control input, .form-control textarea, .form-control select {
+        width: 100%;
+        height: 50px;
+        border-radius: 12px;
+        border: 2px solid #e2e8f0;
+        padding: 0 1rem;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control textarea {
+        height: 80px;
+        padding: 1rem;
+        resize: vertical;
+    }
+
+    .form-control:focus, .form-control input:focus, .form-control textarea:focus, .form-control select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        outline: none;
+    }
+
+    .help-text {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-top: 0.3rem;
+        display: block;
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+        border-left: 4px solid #667eea;
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .info-box h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+    }
+
+    .info-box ul {
+        margin: 0;
+        padding-left: 1.5rem;
+        font-size: 0.85rem;
+        color: #475569;
+    }
+
+    .info-box ul li {
+        margin-bottom: 0.3rem;
+    }
+
+    .input-icon {
+        position: relative;
+    }
+
+    .input-icon i {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    .input-icon .form-control,
+    .input-icon .form-control input {
+        padding-left: 3rem;
+    }
+
+    .btn-register {
+        width: 100%;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+    }
+
+    .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-register:active {
+        transform: translateY(0);
+    }
+
+    .alert-message {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .alert-success {
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+        color: #16a34a;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .login-link a {
+        color: #667eea;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+
+    .back-home {
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    .back-home a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        opacity: 0.9;
+        transition: opacity 0.3s ease;
+    }
+
+    .back-home a:hover {
+        opacity: 1;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .required {
+        color: #ef4444;
+        margin-left: 0.2rem;
+    }
+</style>
+
+<div class="register-wrapper">
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <div class="register-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1>Create Account</h1>
+                <p>Join GenePredict AI for genetic disorder predictions</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert-message {% if 'success' in message|lower %}alert-success{% endif %}">
+                    <i class="fas fa-{% if 'success' in message|lower %}check-circle{% else %}exclamation-circle{% endif %}"></i> {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="info-box">
+                <h3><i class="fas fa-info-circle"></i> Registration Guidelines</h3>
+                <ul>
+                    <li>All fields are required</li>
+                    <li>Password must be at least 8 characters with uppercase, lowercase, and number</li>
+                    <li>Mobile number should be a valid 10-digit Indian number</li>
+                    <li>Your account will be activated by admin after registration</li>
+                </ul>
+            </div>
+
+            <form action="{%url 'UserRegisterActions'%}" method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label">Full Name <span class="required">*</span></label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        {{form.name}}
+                    </div>
+                    <small class="help-text">Enter your full name (letters and spaces only)</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Login ID <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-id-card"></i>
+                            {{form.loginid}}
+                        </div>
+                        <small class="help-text">Letters and numbers only, no spaces</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                            {{form.password}}
+                        </div>
+                        <small class="help-text">Min 8 chars: 1 uppercase, 1 lowercase, 1 number</small>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Mobile <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-phone"></i>
+                            {{form.mobile}}
+                        </div>
+                        <small class="help-text">10-digit Indian mobile number</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                            {{form.email}}
+                        </div>
+                        <small class="help-text">Valid email address</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Locality <span class="required">*</span></label>
+                    <div class="input-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{form.locality}}
+                    </div>
+                    <small class="help-text">Your area or neighborhood</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Address <span class="required">*</span></label>
+                    <div class="input-icon">
+                        <i class="fas fa-home"></i>
+                        {{form.address}}
+                    </div>
+                    <small class="help-text">Complete address with house number and street</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">City <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-city"></i>
+                            {{form.city}}
+                        </div>
+                        <small class="help-text">City name (letters only)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">State <span class="required">*</span></label>
+                        <div class="input-icon">
+                            <i class="fas fa-flag"></i>
+                            {{form.state}}
+                        </div>
+                        <small class="help-text">State name (letters only)</small>
+                    </div>
+                </div>
+
+                {{form.status}}
+
+                <button type="submit" class="btn-register">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="{% url 'UserLogin' %}">Login here</a>
+            </div>
+        </div>
+
+        <div class="back-home">
+            <a href="{% url 'index' %}"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</div>
+
+{%endblock%}

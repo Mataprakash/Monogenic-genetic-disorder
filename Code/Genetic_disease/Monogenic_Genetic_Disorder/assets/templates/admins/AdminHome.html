@@ -1,0 +1,318 @@
+{% extends 'admins/adminbase.html'%}
+{%block contents%}
+
+<style>
+    .admin-dashboard {
+        padding: 2rem 0;
+    }
+
+    .welcome-banner {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 20px;
+        padding: 3rem;
+        color: white;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 40px rgba(245, 87, 108, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .welcome-banner::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .welcome-banner h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .welcome-banner p {
+        font-size: 1.1rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+
+    .admin-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-left: 4px solid #f5576c;
+        height: 100%;
+    }
+
+    .admin-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(245, 87, 108, 0.2);
+    }
+
+    .admin-card-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: white;
+        margin-bottom: 1rem;
+    }
+
+    .admin-card h3 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-card p {
+        color: #64748b;
+        margin-bottom: 1.5rem;
+    }
+
+    .admin-btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .admin-btn:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .quick-stats {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .admin-actions {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .admin-actions h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: #1e293b;
+    }
+
+    .action-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        background: #f8fafc;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: #1e293b;
+        border: 1px solid #e2e8f0;
+    }
+
+    .action-item:hover {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        transform: translateX(10px);
+        text-decoration: none;
+    }
+
+    .action-item i {
+        font-size: 1.5rem;
+        margin-right: 1rem;
+        width: 30px;
+    }
+
+    .info-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        padding: 2rem;
+        color: white;
+        margin-top: 2rem;
+    }
+
+    .info-box h4 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+
+    .info-box ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .info-box li {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .info-box li:last-child {
+        border-bottom: none;
+    }
+
+    .info-box i {
+        margin-right: 0.5rem;
+    }
+</style>
+
+<div class="admin-dashboard">
+    <div class="container">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+            <p>Manage users, monitor system performance, and oversee genetic disorder predictions</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="quick-stats">
+                    <div class="stat-number"><i class="fas fa-users"></i></div>
+                    <div class="stat-label">User Management</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="quick-stats">
+                    <div class="stat-number"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-label">System Analytics</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="quick-stats">
+                    <div class="stat-number"><i class="fas fa-shield-alt"></i></div>
+                    <div class="stat-label">Security Control</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Cards -->
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="admin-card">
+                    <div class="admin-card-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>User Management</h3>
+                    <p>View all registered users, approve new registrations, and manage user accounts</p>
+                    <a href="{% url 'RegisterUsersView' %}" class="admin-btn">
+                        Manage Users <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="admin-card">
+                    <div class="admin-card-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Pending Approvals</h3>
+                    <p>Review and activate user accounts waiting for admin approval</p>
+                    <a href="{% url 'RegisterUsersView' %}" class="admin-btn">
+                        View Pending <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="admin-actions">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <a href="{% url 'RegisterUsersView' %}" class="action-item">
+                        <i class="fas fa-user-check"></i>
+                        <span>Activate New Users</span>
+                    </a>
+                    <a href="{% url 'RegisterUsersView' %}" class="action-item">
+                        <i class="fas fa-list"></i>
+                        <span>View All Registered Users</span>
+                    </a>
+                    <a href="{% url 'AdminHome' %}" class="action-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>System Statistics</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="info-box">
+                    <h4><i class="fas fa-info-circle"></i> System Information</h4>
+                    <ul>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>System Status:</strong> All services operational
+                        </li>
+                        <li>
+                            <i class="fas fa-database"></i>
+                            <strong>Database:</strong> Connected and synchronized
+                        </li>
+                        <li>
+                            <i class="fas fa-brain"></i>
+                            <strong>ML Models:</strong> 3 models trained and ready
+                        </li>
+                        <li>
+                            <i class="fas fa-shield-alt"></i>
+                            <strong>Security:</strong> Password hashing enabled
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%endblock%}
